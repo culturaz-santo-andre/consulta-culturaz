@@ -38,8 +38,8 @@ main{padding:22px 20px 50px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
 .tab{min-height:58px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;font:800 1rem Archivo,sans-serif;cursor:pointer;padding:8px}
 .tab small{display:block;font-family:"Public Sans";font-weight:600;font-size:.8rem;color:var(--muted)}
-.tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-.tab[aria-selected="true"] small{color:#d8dfd2}
+.tab[aria-selected="true"]{background:var(--accent);color:#231a00;border-color:var(--accent)}
+.tab[aria-selected="true"] small{color:#5c4a00}
 .filters{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
 .filters h2{font:800 1.05rem Archivo,sans-serif;margin:0 0 12px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
@@ -181,7 +181,7 @@ var QUICK={
   projetos:[['Edital','tipo','9'],['Festival','tipo','1'],['Oficina','tipo','24'],['Curso','tipo','23'],['Capoeira','q','capoeira'],['Teatro','q','teatro'],['Música','q','musica']]
 };
 var ALIASES={'audiovisual':'Audiovisual e Mídias Interativas','culturas populares':'Culturas Populares','artes visuais':'Artes Visuais'};
-var PAGE=24;
+var PAGE=10;
 var state={tab:'agentes',q:'',area:'',tipo:'',bairro:'',ano:'',ordem:'recentes'};
 var totals={agentes:34743,espacos:784,eventos:7183,projetos:1254};
 var totalsLive=false;
