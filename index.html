@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta CulturAZ Santo André</title>
+<meta name="description" content="Consulta pública aos cadastros do CulturAZ de Santo André: agentes, espaços, eventos e projetos, com busca e filtros, direto na base completa e atualizada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://culturaz.santoandre.sp.gov.br">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f4f1ea;--surface:#fffdf8;--ink:#17251f;--muted:#5c6a63;--line:#ddd5c4;--brand:#0d3b2e;--brand-ink:#fff8e6;--accent:#f2b705;--coral:#d9532b;--chip:#e9e2d0;--focus:#0d6e4f}
+@media (prefers-color-scheme:dark){:root{--bg:#101613;--surface:#1a211d;--ink:#eef2ec;--muted:#a7b3aa;--line:#334039;--brand:#0a2e23;--chip:#26312a;--focus:#f2b705}}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.5}
+a{color:var(--focus)}
+.hero{background:var(--brand);color:var(--brand-ink);padding:34px 20px 30px}
+.wrap{max-width:1120px;margin:0 auto}
+.eyebrow{display:inline-block;background:var(--accent);color:#231a00;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+h1{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(2rem,6vw,3.6rem);line-height:1.02;margin:16px 0 10px;max-width:14ch}
+.hero p{max-width:62ch;margin:0 0 22px;color:#e7e2cf;font-size:1.05rem}
+.searchbox{display:flex;gap:10px;flex-wrap:wrap}
+.searchbox label{position:absolute;left:-9999px}
+.searchbox input{flex:1 1 280px;min-height:56px;border:3px solid transparent;border-radius:14px;padding:0 18px;font-size:1.1rem;font-family:inherit;background:#fff;color:#17251f}
+.searchbox input:focus{outline:3px solid var(--accent);outline-offset:2px}
+.searchbox button{min-height:56px;padding:0 26px;border:0;border-radius:14px;background:var(--accent);color:#231a00;font:800 1.05rem Archivo,sans-serif;cursor:pointer}
+.hint{margin-top:10px;font-size:.92rem;color:#cfd8c9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:800 1.45rem Archivo,sans-serif;color:#fff}
+.stat span{font-size:.88rem;color:#d8dfd2}
+.live-note{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:.92rem;color:#cfd8c9}
+.live-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#f2b705}
+.live-dot.on{background:#57d977}
+.live-dot.off{background:#d9532b}
+main{padding:22px 20px 50px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.tab{min-height:58px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;font:800 1rem Archivo,sans-serif;cursor:pointer;padding:8px}
+.tab small{display:block;font-family:"Public Sans";font-weight:600;font-size:.8rem;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.tab[aria-selected="true"] small{color:#d8dfd2}
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.filters h2{font:800 1.05rem Archivo,sans-serif;margin:0 0 12px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}
+.field select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.quick span{font-weight:700;font-size:.9rem}
+.chip{min-height:40px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .92rem "Public Sans";cursor:pointer}
+.chip.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.clear{margin-left:auto;min-height:40px;border:0;background:none;color:var(--coral);font:700 .95rem "Public Sans";cursor:pointer;text-decoration:underline;padding:6px}
+.resultline{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:22px 0 12px}
+.resultline h2{font:800 1.35rem Archivo,sans-serif;margin:0}
+.resultline p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.grid.loading{opacity:.55}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:.76rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;background:var(--chip);border-radius:999px;padding:3px 9px}
+.badge.tipo{background:var(--brand);color:var(--brand-ink)}
+.card h3{font:800 1.12rem/1.25 Archivo,sans-serif;margin:0;overflow-wrap:anywhere}
+.card .desc{margin:0;color:var(--muted);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.meta{margin:0;font-size:.9rem}
+.meta b{font-weight:700}
+.card .foot{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.card .foot a{font-weight:800;min-height:36px;display:inline-flex;align-items:center}
+.date{color:var(--muted);font-size:.86rem}
+.more{display:block;margin:26px auto 0;min-height:54px;padding:0 32px;border:0;border-radius:14px;background:var(--brand);color:var(--brand-ink);font:800 1rem Archivo,sans-serif;cursor:pointer}
+.more:disabled,.searchbox button:disabled{opacity:.6;cursor:wait}
+.empty,.erro{background:var(--surface);border:1.5px dashed var(--line);border-radius:16px;padding:34px 22px;text-align:center}
+.erro{border-style:solid;border-color:var(--coral);margin-bottom:14px}
+.empty h3,.erro h3{font:800 1.2rem Archivo,sans-serif;margin:0 0 6px}
+.empty p,.erro p{color:var(--muted);margin:0 auto 14px;max-width:55ch}
+.retry{min-height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--coral);color:#fff;font:800 .98rem Archivo,sans-serif;cursor:pointer}
+.skel{min-height:190px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(100deg,var(--surface) 40%,var(--chip) 50%,var(--surface) 60%);background-size:200% 100%;animation:skel 1.4s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}html{scroll-behavior:auto}}
+.note{margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.note h2{font:800 1.3rem Archivo,sans-serif;margin:0 0 8px}
+.note p{margin:0 0 10px;max-width:75ch}
+.note ul{margin:0;padding-left:20px}
+.note li{margin:5px 0}
+footer{padding:0 20px 40px;color:var(--muted);font-size:.92rem}
+.credits{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);line-height:1.75;text-align:center}
+.credits a{font-weight:700}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.tabs{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.clear{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="eyebrow">Consulta pública ao CulturAZ</span>
+<h1>Quem faz cultura em Santo André?</h1>
+<p>Consulte os cadastros do CulturAZ sem abrir planilha: digite um nome ou use os filtros abaixo. Agentes, espaços, eventos e projetos culturais da cidade, num só lugar — na base completa, consultada ao vivo.</p>
+<form class="searchbox" id="searchForm">
+<label for="q">Buscar por nome, área, bairro ou palavra-chave</label>
+<input id="q" type="search" placeholder="Ex.: capoeira, teatro, Santa Terezinha…" autocomplete="off">
+<button type="submit" id="searchBtn">Buscar</button>
+</form>
+<p class="hint">Pode escrever sem acento. Buscando pelo nome de um bairro ou de uma área (Santa Terezinha, Teatro…), o filtro correspondente é aplicado.</p>
+<div class="stats">
+<div class="stat"><b id="stat-agentes">34.743</b><span>agentes cadastrados</span></div>
+<div class="stat"><b id="stat-espacos">784</b><span>espaços culturais</span></div>
+<div class="stat"><b id="stat-eventos">7.183</b><span>eventos</span></div>
+<div class="stat"><b id="stat-projetos">1.254</b><span>projetos</span></div>
+</div>
+<p class="live-note"><span class="live-dot" id="liveDot" aria-hidden="true"></span><span id="liveNote">Conectando à API pública do CulturAZ…</span></p>
+</div></header>
+
+<main class="wrap">
+<nav class="tabs" role="tablist" aria-label="Tipo de cadastro">
+<button class="tab" role="tab" data-tab="agentes" aria-selected="true">Agentes<small>artistas e coletivos</small></button>
+<button class="tab" role="tab" data-tab="espacos" aria-selected="false">Espaços<small>locais e equipamentos</small></button>
+<button class="tab" role="tab" data-tab="eventos" aria-selected="false">Eventos<small>shows, oficinas, mostras</small></button>
+<button class="tab" role="tab" data-tab="projetos" aria-selected="false">Projetos<small>iniciativas cadastradas</small></button>
+</nav>
+
+<section class="filters" aria-label="Filtros">
+<h2>Refinar a consulta</h2>
+<div class="fgrid">
+<div class="field" id="wrapArea"><label for="fArea" id="fAreaLabel">Área cultural</label><select id="fArea"></select></div>
+<div class="field" id="wrapTipo"><label for="fTipo">Tipo</label><select id="fTipo"></select></div>
+<div class="field" id="wrapBairro"><label for="fBairro">Bairro</label><select id="fBairro"></select></div>
+<div class="field"><label for="fAno">Cadastrado em</label><select id="fAno"></select></div>
+<div class="field"><label for="fOrdem">Ordenar por</label><select id="fOrdem">
+<option value="recentes">Cadastros mais recentes</option>
+<option value="az">Nome (A–Z)</option>
+<option value="antigos">Cadastros mais antigos</option>
+</select></div>
+</div>
+<div class="quick" id="quick"><span>Atalhos:</span></div>
+</section>
+
+<div class="resultline"><h2 id="resTitle">Agentes</h2><p id="resCount" role="status">Consultando o CulturAZ…</p></div>
+<div class="erro" id="erro" hidden>
+<h3>Não consegui consultar o CulturAZ agora</h3>
+<p>A conexão com a API pública do CulturAZ falhou ou demorou demais. Confira sua internet e tente de novo — ou consulte direto no <a href="https://culturaz.santoandre.sp.gov.br" target="_blank" rel="noopener">site do CulturAZ</a>.</p>
+<button class="retry" id="retry" type="button">Tentar de novo</button>
+</div>
+<div class="grid" id="grid" aria-busy="true"></div>
+<div class="empty" id="empty" hidden><h3>Nada encontrado com esses filtros</h3><p id="emptyText">Tente tirar um filtro ou buscar por uma palavra mais curta.</p></div>
+<button class="more" id="more" hidden>Mostrar mais resultados</button>
+<noscript><div class="empty"><h3>Esta consulta precisa de JavaScript</h3><p>Ative o JavaScript do navegador ou consulte direto no <a href="https://culturaz.santoandre.sp.gov.br">site do CulturAZ</a>.</p></div></noscript>
+
+<section class="note">
+<h2>Como funciona — e quanto custa manter no ar</h2>
+<p>Esta página consulta <strong>ao vivo a API pública do CulturAZ</strong>, a mesma base do Mapa Cultural de Santo André. Não é uma cópia: cada busca vai direto à fonte, então cadastro novo aparece aqui sem ninguém precisar atualizar nada — e é a <strong>base completa</strong>, todos os agentes, espaços, eventos e projetos.</p>
+<ul>
+<li><strong>Custo de hospedagem: zero.</strong> É um site simples, sem servidor e sem mensalidade — fica no GitHub Pages, gratuito, na organização <strong>culturaz-santo-andre</strong>, sem expor nome de pessoa no endereço.</li>
+<li><strong>Atualização automática:</strong> como os dados vêm da API a cada consulta, o site nunca fica desatualizado e ninguém precisa mexer em planilha para consultar.</li>
+<li><strong>Bairro e endereço</strong> aparecem quando estão públicos no cadastro. O filtro de bairro encontra quem informou o bairro no CulturAZ.</li>
+<li><strong>Para quem consulta:</strong> só busca e filtros, no celular ou no computador. Cada resultado leva ao perfil completo no CulturAZ.</li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">Fonte: <a href="https://culturaz.santoandre.sp.gov.br" target="_blank" rel="noopener">CulturAZ — Mapa Cultural de Santo André</a> (culturaz.santoandre.sp.gov.br), dados públicos consultados ao vivo<span id="atualizado"></span>. Endereço e bairro como informados no cadastro, quando públicos.
+<div class="credits">2026<br>
+Design <a href="https://crewid.com.br" target="_blank" rel="noopener">@leokoga</a><br>
+Concepção <a href="https://www.instagram.com/rodrigosmul/" target="_blank" rel="noopener">@rodrigosmul</a></div>
+</div></footer>
+
+<script>
+var API='https://culturaz.santoandre.sp.gov.br/api';
+var SITE='https://culturaz.santoandre.sp.gov.br';
+var LABEL={agentes:'Agentes',espacos:'Espaços',eventos:'Eventos',projetos:'Projetos'};
+var ENT={
+  agentes:{api:'agent',slug:'agente',sel:'id,name,type,shortDescription,terms,createTimestamp,endereco,En_Bairro,site,instagram'},
+  espacos:{api:'space',slug:'espaco',sel:'id,name,type,shortDescription,terms,createTimestamp,endereco,En_Bairro,site,instagram'},
+  eventos:{api:'event',slug:'evento',sel:'id,name,type,shortDescription,terms,createTimestamp,site,instagram'},
+  projetos:{api:'project',slug:'projeto',sel:'id,name,type,shortDescription,terms,createTimestamp,startsOn,endsOn,site,instagram'}
+};
+// Vocabulários dos filtros levantados da base completa em 19/12/2026; os registros são consultados ao vivo.
+var AREAS=["Antropologia", "Arquitetura e Urbanismo", "Arquivos", "Arte de Plásticas", "Arte de Rua", "Arte Digital", "Arte Gráfica", "Artes Circenses", "Artes Visuais", "Artesanato", "Audiovisual e Mídias Interativas", "Audiovisual Expandido", "Banda", "Canto", "Capoeira", "Cinema", "Circo", "Comunicação", "Contação de histórias", "Criação literária", "Cultura Cigana", "Cultura Digital", "Cultura dos Povos Originários", "Cultura e Comunicação", "Cultura e Desenvolvimento Social", "Cultura e Educação", "Cultura e Esporte", "Cultura e Lazer", "Cultura e Saúde", "Cultura e Turismo", "Cultura Estrangeira (imigrantes)", "Cultura Hip Hop", "Cultura LGBTQIAPN+", "Cultura Negra", "Cultura Urbana", "Cultura, Infância e Adolescência", "Cultura, Meio Ambiente e Sustentabilidade", "Culturas Afrobrasileiras", "Culturas Populares", "Culturas Tradicionais e Populares", "Dança", "Design", "Design de Moda", "Design Gráfico", "Direito Autoral", "Economia Criativa e da Cultura", "Filosofia", "Fotografia", "Gastronomia", "Gestão Cultural", "História", "Jogos eletrônicos/Games", "Jornais e outros periódicos", "Leitura", "Literatura", "Literatura Infantil", "Livro", "Livro, Leitura e Literatura", "Mídias Sociais", "Museu (Patrimônio Material)", "Música", "Música Instrumental", "Música Popular", "Musical", "Novas Mídias", "Outra", "Patrimônio Cultural", "Patrimônio Cultural Imaterial", "Patrimônio Cultural Material", "Performance", "Pesquisa", "Pintura", "Poesia", "Produção Audiovisual", "Produção Cultural", "Produção de Eventos", "Rádio", "Rock", "Sociologia", "Teatro", "Teatro de Rua", "Teatro Experimental", "Teatro Infantil", "Televisão"];
+var LINGUAGENS=["Artes Circenses", "Artes Integradas", "Artes Visuais", "Audiovisual", "Cinema", "Cultura Digital", "Cultura Indígena", "Cultura Tradicional", "Curso ou Oficina", "Dança", "Exposição", "Hip Hop", "Livro e Literatura", "Música Erudita", "Música Popular", "Outros", "Palestra, Debate ou Encontro", "Rádio", "Teatro"];
+var BAIRROS=["Bairro Jardim", "Bangú", "Bela Vista", "Campestre", "Capuava", "Casa Branca", "Cata Preta", "Centreville", "Centro", "Cidade São Jorge", "Jardim Alvorada", "Jardim Alzira Franco", "Jardim Ana Maria", "Jardim Bela Vista", "Jardim Bom Pastor", "Jardim Cristiane", "Jardim do Estádio", "Jardim Ipanema", "Jardim Itapoan", "Jardim Las Vegas", "Jardim Marek", "Jardim Progresso", "Jardim Santo Alberto", "Jardim Santo André", "Jardim Stella", "Jardim Telles de Menezes", "Paraíso", "Paranapiacaba", "Parque Capuava", "Parque das Nações", "Parque do Pedroso", "Parque Erasmo Assunção", "Parque Jaçatuba", "Parque João Ramalho", "Parque Marajoara", "Parque Miami", "Parque Novo Oratório", "Parque Oratório", "Recreio da Borda do Campo", "Sacadura Cabral", "Santa Maria", "Santa Terezinha", "Silveira", "Utinga", "Valparaíso", "Vila Alice", "Vila Alpina", "Vila Alzira", "Vila América", "Vila Assunção", "Vila Bastos", "Vila Camilópolis", "Vila Curuçá", "Vila de Paranapiacaba", "Vila Eldízia", "Vila Floresta", "Vila Gilda", "Vila Guaraciaba", "Vila Guiomar", "Vila Helena", "Vila Humaitá", "Vila João Ramalho", "Vila Linda", "Vila Luzita", "Vila Marina", "Vila Metalúrgica", "Vila Palmares", "Vila Pires", "Vila Príncipe de Gales", "Vila Progresso", "Vila Sá", "Vila São Pedro", "Vila Scarpelli", "Vila Suíça", "Vila Vitória"];
+var TIPOS={"agentes": [[2, "Coletivo"], [1, "Individual"]], "espacos": [[105, "Antiquário"], [51, "Arquivo Privado"], [50, "Arquivo Público"], [106, "Ateliê"], [201, "Bem Imóvel"], [203, "Bem Paisagístico"], [210, "Bens culturais de natureza imaterial"], [200, "Bens culturais de natureza material"], [22, "Biblioteca Comunitária (incluídos os pontos de leitura)"], [23, "Biblioteca Escolar"], [26, "Biblioteca Especializada"], [20, "Biblioteca Pública"], [108, "Casa de espetáculo"], [117, "Casa do Patrimônio"], [116, "Centro Comunitário"], [126, "Centro cultural itinerante"], [41, "Centro Cultural Privado"], [40, "Centro Cultural Público"], [132, "Centro de Artes e Esportes Unificados - CEUs"], [107, "Centro de artesanato"], [129, "Centro de tradições"], [85, "Centro Espírita"], [11, "Cineclube"], [91, "Circo Fixo"], [94, "Circo Moderno"], [128, "Clube social"], [111, "Concha acústica"], [114, "Creative Bureau"], [206, "Documentação"], [800, "Escola livre de Artes Cênicas"], [801, "Escola livre de Artes Visuais"], [802, "Escola livre de Audiovisual"], [806, "Escola livre de Cultura Popular"], [803, "Escola livre de Hip Hop"], [805, "Escola livre de Música"], [809, "Escola livre de Patrimônio"], [120, "Espaço Mais Cultura"], [123, "Espaço para apresentação de dança"], [113, "Espaço para Eventos"], [110, "Estúdio"], [100, "Galeria de arte"], [134, "Ginásio Poliesportivo"], [84, "Igreja"], [401, "Instituição Privada Comunitária"], [701, "Instituição Privada Comunitária exclusivamente voltada para formação artistica e cultural"], [402, "Instituição Privada Confessional"], [403, "Instituição Privada Filantrópica"], [400, "Instituição Privada Particular"], [700, "Instituição Privada Particular exclusivamente voltada para formação artistica e cultural"], [301, "Instituição Pública de Ensino Regular Estadual"], [300, "Instituição Pública de Ensino Regular Federal"], [302, "Instituição Pública de Ensino Regular Municipal"], [603, "Instituição Pública Municipal exclusivamente voltada para formação artistica e cultural"], [101, "Livraria"], [60, "Museu Público"], [137, "Núcleos de Produção Digital"], [299, "Outros"], [199, "Outros Equipamentos Culturais"], [501, "Palco de Rua"], [125, "Ponto de Cultura"], [119, "Praça dos esportes e da cultura"], [124, "Rádio Comunitária"], [14, "Sala de cinema"], [121, "Sala de dança"], [135, "Sala de Leitura"], [130, "Sala Multiuso"], [102, "Sebo"], [31, "Teatro Privado"], [30, "Teatro Público"], [80, "Templo"], [81, "Terreiro"]], "eventos": [], "projetos": [[7, "Ciclo"], [10, "Concurso"], [29, "Conferência Pública Municipal"], [122, "Consulta"], [6, "Convenção"], [23, "Curso"], [9, "Edital"], [2, "Encontro"], [13, "Exibição"], [11, "Exposição"], [14, "Feira"], [16, "Festa Popular"], [17, "Festa Religiosa"], [1, "Festival"], [22, "Fórum"], [35, "Inscrições"], [15, "Intercâmbio Cultural"], [12, "Jornada"], [5, "Mostra"], [24, "Oficina"], [20, "Palestra"], [34, "Parada e Desfile de Ações Afirmativas"], [121, "Pesquisa"], [8, "Programa"], [4, "Reunião"], [3, "Sarau"], [18, "Seminário"]]};
+var QUICK={
+  agentes:[['Música','area','Música'],['Teatro','area','Teatro'],['Dança','area','Dança'],['Artes Visuais','area','Artes Visuais'],['Culturas Populares','area','Culturas Populares'],['Literatura','area','Literatura'],['Capoeira','q','capoeira'],['Audiovisual','area','Audiovisual e Mídias Interativas']],
+  espacos:[['Música','area','Música'],['Teatro','area','Teatro'],['Dança','area','Dança'],['Artes Visuais','area','Artes Visuais'],['Culturas Populares','area','Culturas Populares'],['Literatura','area','Literatura'],['Capoeira','q','capoeira'],['Audiovisual','area','Audiovisual e Mídias Interativas']],
+  eventos:[['Música Popular','area','Música Popular'],['Teatro','area','Teatro'],['Dança','area','Dança'],['Artes Visuais','area','Artes Visuais'],['Livro e Literatura','area','Livro e Literatura'],['Hip Hop','area','Hip Hop'],['Cinema','area','Cinema'],['Capoeira','q','capoeira']],
+  projetos:[['Edital','tipo','9'],['Festival','tipo','1'],['Oficina','tipo','24'],['Curso','tipo','23'],['Capoeira','q','capoeira'],['Teatro','q','teatro'],['Música','q','musica']]
+};
+var ALIASES={'audiovisual':'Audiovisual e Mídias Interativas','culturas populares':'Culturas Populares','artes visuais':'Artes Visuais'};
+var PAGE=24;
+var state={tab:'agentes',q:'',area:'',tipo:'',bairro:'',ano:'',ordem:'recentes'};
+var totals={agentes:34743,espacos:784,eventos:7183,projetos:1254};
+var totalsLive=false;
+var current={rows:[],count:null,page:0,key:''};
+var cache={};
+var seq=0,controller=null,loading=false;
+
+function norm(s){return (s||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function esc(s){return (s||'').toString().replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmtNum(n){return Number(n).toLocaleString('pt-BR');}
+function fmtDate(iso){if(!iso)return '';var p=String(iso).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso;}
+function cleanText(s){
+  if(!s)return '';
+  var t=document.createElement('textarea');t.innerHTML=String(s).replace(/<[^>]*>/g,' ');
+  return t.value.replace(/\s+/g,' ').trim();
+}
+function cleanEndereco(s){
+  var e=cleanText(s).replace(/^[\s,;-]+|[\s,;-]+$/g,'');
+  return e.length>3?e:'';
+}
+function cleanBairro(s){
+  return cleanText(s).replace(/\s*[-,]\s*Santo André.*$/i,'').replace(/\s*[-,]\s*SP$/i,'').trim();
+}
+function keyword(q){
+  return q.replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
+}
+function el(id){return document.getElementById(id);}
+
+function options(sel,values,allLabel){
+  var e=el(sel);e.innerHTML='';
+  var o=document.createElement('option');o.value='';o.textContent=allLabel;e.appendChild(o);
+  values.forEach(function(v){
+    var op=document.createElement('option');
+    if(Array.isArray(v)){op.value=String(v[0]);op.textContent=v[1];}
+    else{op.value=v;op.textContent=v;}
+    e.appendChild(op);
+  });
+}
+function tipoNome(tab,id){
+  var found=(TIPOS[tab]||[]).filter(function(t){return String(t[0])===String(id);})[0];
+  return found?found[1]:'';
+}
+function buildFilters(){
+  var tab=state.tab;
+  el('wrapArea').style.display=tab==='projetos'?'none':'';
+  el('fAreaLabel').textContent=tab==='eventos'?'Linguagem':'Área cultural';
+  options('fArea',tab==='eventos'?LINGUAGENS:AREAS,tab==='eventos'?'Todas as linguagens':'Todas as áreas');
+  el('wrapTipo').style.display=(TIPOS[tab]||[]).length?'':'none';
+  options('fTipo',TIPOS[tab]||[],'Todos os tipos');
+  el('wrapBairro').style.display=(tab==='agentes'||tab==='espacos')?'':'none';
+  options('fBairro',BAIRROS,'Todos os bairros');
+  var anos=[];var anoAtual=new Date().getFullYear();
+  for(var y=anoAtual;y>=2015;y--)anos.push(String(y));
+  anos.push(['antes2015','Até 2014']);
+  options('fAno',anos,'Qualquer ano');
+  el('fArea').value=state.area;
+  el('fTipo').value=state.tipo;
+  el('fBairro').value=state.bairro;
+  el('fAno').value=state.ano;
+  el('fOrdem').value=state.ordem;
+  var q=el('quick');
+  q.querySelectorAll('.chip,.clear').forEach(function(n){n.remove();});
+  QUICK[tab].forEach(function(item){
+    var label=item[0],kind=item[1],value=item[2];
+    var on=(kind==='area'&&state.area===value)||(kind==='tipo'&&state.tipo===value)||(kind==='q'&&norm(state.q)===norm(value));
+    var b=document.createElement('button');b.type='button';b.className='chip'+(on?' on':'');b.textContent=label;
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.onclick=function(){
+      if(kind==='area')state.area=state.area===value?'':value;
+      else if(kind==='tipo')state.tipo=state.tipo===value?'':value;
+      else{state.q=norm(state.q)===norm(value)?'':value;el('q').value=state.q;}
+      buildFilters();loadResults();
+    };
+    q.appendChild(b);
+  });
+  var c=document.createElement('button');c.type='button';c.className='clear';c.textContent='Limpar filtros';
+  c.onclick=function(){
+    state.q='';state.area='';state.tipo='';state.bairro='';state.ano='';
+    el('q').value='';buildFilters();loadResults();
+  };
+  q.appendChild(c);
+}
+
+function baseParams(){
+  var p=new URLSearchParams();
+  var kw=keyword(state.q);
+  if(kw)p.set('@keyword',kw);
+  if(state.area)p.set(state.tab==='eventos'?'term:linguagem':'term:area','EQ('+state.area+')');
+  if(state.tipo)p.set('type','EQ('+state.tipo+')');
+  if(state.bairro){
+    if(state.bairro==='Bairro Jardim')p.set('En_Bairro','IN(Jardim,Bairro Jardim)');
+    else p.set('En_Bairro','ILIKE(*'+state.bairro+'*)');
+  }
+  if(state.ano==='antes2015')p.set('createTimestamp','LT(2015-01-01)');
+  else if(state.ano)p.set('createTimestamp','AND(GTE('+state.ano+'-01-01),LT('+(Number(state.ano)+1)+'-01-01))');
+  if(state.ordem==='az')p.set('name','ILIKE(_*)');
+  return p;
+}
+function orderParam(){
+  if(state.ordem==='az')return 'name ASC';
+  if(state.ordem==='antigos')return 'createTimestamp ASC';
+  return 'createTimestamp DESC';
+}
+function cacheKey(){
+  return [state.tab,keyword(state.q),state.area,state.tipo,state.bairro,state.ano,state.ordem].join('|');
+}
+function isUnfiltered(){
+  return !keyword(state.q)&&!state.area&&!state.tipo&&!state.bairro&&!state.ano&&state.ordem!=='az';
+}
+function fetchWithTimeout(url,signal){
+  return fetch(url,{signal:signal,headers:{'Accept':'application/json'}}).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r;
+  });
+}
+function fetchPage(page,signal){
+  var p=baseParams();
+  p.set('@select',ENT[state.tab].sel);
+  p.set('@limit',String(PAGE));
+  p.set('@page',String(page));
+  p.set('@order',orderParam());
+  return fetchWithTimeout(API+'/'+ENT[state.tab].api+'/find?'+p.toString(),signal)
+    .then(function(r){return r.json();})
+    .then(function(data){
+      if(!Array.isArray(data))throw new Error('Resposta inesperada da API');
+      return data;
+    });
+}
+function fetchCount(signal){
+  var p=baseParams();
+  p.set('@count','1');
+  return fetchWithTimeout(API+'/'+ENT[state.tab].api+'/find?'+p.toString(),signal)
+    .then(function(r){return r.text();})
+    .then(function(t){
+      var n=parseInt(t,10);
+      if(isNaN(n))throw new Error('Contagem inesperada da API');
+      return n;
+    });
+}
+function newController(){
+  if(controller&&controller.abort)controller.abort();
+  controller=(typeof AbortController!=='undefined')?new AbortController():null;
+  var signal=controller?controller.signal:undefined;
+  var timer=null;
+  if(controller)timer=setTimeout(function(){controller.abort();},25000);
+  return {signal:signal,done:function(){if(timer)clearTimeout(timer);}};
+}
+
+function filterSummary(){
+  var parts=[];
+  if(keyword(state.q))parts.push('para “'+state.q.trim()+'”');
+  if(state.area)parts.push((state.tab==='eventos'?'linguagem ':'área ')+state.area);
+  if(state.tipo)parts.push('tipo '+tipoNome(state.tab,state.tipo));
+  if(state.bairro)parts.push('bairro '+state.bairro);
+  if(state.ano)parts.push(state.ano==='antes2015'?'cadastrados até 2014':'cadastrados em '+state.ano);
+  return parts.join(' · ');
+}
+function render(){
+  el('resTitle').textContent=LABEL[state.tab];
+  var grid=el('grid');
+  grid.innerHTML=current.rows.map(card).join('');
+  grid.classList.remove('loading');
+  grid.setAttribute('aria-busy','false');
+  el('empty').hidden=current.rows.length>0||loading;
+  if(current.count!==null){
+    var resumo=filterSummary();
+    el('resCount').textContent=fmtNum(current.count)+(current.count===1?' resultado':' resultados')+
+      (resumo?' · '+resumo:' na base completa')+
+      (current.count>current.rows.length?' · mostrando '+fmtNum(current.rows.length):'');
+  }
+  var more=el('more');
+  var restantes=current.count===null?0:current.count-current.rows.length;
+  more.hidden=restantes<=0;
+  more.disabled=loading;
+  more.textContent=loading?'Carregando…':'Mostrar mais resultados ('+fmtNum(restantes)+' restantes)';
+}
+function setLoading(on,first){
+  loading=on;
+  var grid=el('grid');
+  grid.setAttribute('aria-busy',on?'true':'false');
+  el('searchBtn').disabled=on;
+  if(on){
+    el('erro').hidden=true;
+    el('empty').hidden=true;
+    el('resTitle').textContent=LABEL[state.tab];
+    el('resCount').textContent='Consultando o CulturAZ…';
+    if(first||!current.rows.length){
+      grid.classList.remove('loading');
+      grid.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+    }else grid.classList.add('loading');
+    el('more').disabled=true;
+  }
+}
+function showError(){
+  loading=false;
+  var grid=el('grid');
+  grid.classList.remove('loading');
+  grid.setAttribute('aria-busy','false');
+  if(!current.rows.length)grid.innerHTML='';
+  el('erro').hidden=false;
+  el('empty').hidden=true;
+  el('searchBtn').disabled=false;
+  el('resCount').textContent='A consulta não foi concluída.';
+  var more=el('more');
+  more.disabled=false;
+  more.hidden=!(current.count!==null&&current.count>current.rows.length);
+  if(!more.hidden)more.textContent='Mostrar mais resultados ('+fmtNum(current.count-current.rows.length)+' restantes)';
+}
+
+function loadResults(force){
+  var key=cacheKey();
+  if(!force&&cache[key]){
+    seq++;
+    if(controller&&controller.abort)controller.abort();
+    current=cache[key];
+    loading=false;
+    el('erro').hidden=true;
+    el('searchBtn').disabled=false;
+    render();
+    return;
+  }
+  var mySeq=++seq;
+  var ctl=newController();
+  var first=current.key!==key;
+  if(first)current={rows:[],count:null,page:0,key:key};
+  setLoading(true,first);
+  var countPromise=(isUnfiltered()&&totalsLive)
+    ?Promise.resolve(totals[state.tab])
+    :fetchCount(ctl.signal);
+  Promise.all([fetchPage(1,ctl.signal),countPromise]).then(function(res){
+    ctl.done();
+    if(mySeq!==seq)return;
+    current={rows:res[0],count:res[1],page:1,key:key};
+    cache[key]=current;
+    loading=false;
+    el('searchBtn').disabled=false;
+    render();
+  }).catch(function(err){
+    ctl.done();
+    if(mySeq!==seq)return;
+    showError();
+  });
+}
+function loadMore(){
+  if(loading||current.count===null||current.rows.length>=current.count)return;
+  var mySeq=++seq;
+  var ctl=newController();
+  var nextPage=current.page+1;
+  setLoading(true,false);
+  el('resCount').textContent='Carregando mais resultados…';
+  fetchPage(nextPage,ctl.signal).then(function(rows){
+    ctl.done();
+    if(mySeq!==seq)return;
+    var seen={};
+    current.rows.forEach(function(r){seen[r.id]=true;});
+    rows.forEach(function(r){if(!seen[r.id])current.rows.push(r);});
+    current.page=nextPage;
+    if(!rows.length)current.count=current.rows.length;
+    cache[current.key]=current;
+    loading=false;
+    el('searchBtn').disabled=false;
+    render();
+  }).catch(function(err){
+    ctl.done();
+    if(mySeq!==seq)return;
+    showError();
+  });
+}
+function loadStats(){
+  var tabs=Object.keys(ENT);
+  var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort();},25000):null;
+  Promise.all(tabs.map(function(tab){
+    return fetchWithTimeout(API+'/'+ENT[tab].api+'/find?%40count=1',ctl?ctl.signal:undefined)
+      .then(function(r){return r.text();})
+      .then(function(t){return [tab,parseInt(t,10)];});
+  })).then(function(res){
+    if(timer)clearTimeout(timer);
+    res.forEach(function(pair){
+      if(!isNaN(pair[1])){
+        totals[pair[0]]=pair[1];
+        el('stat-'+pair[0]).textContent=fmtNum(pair[1]);
+      }
+    });
+    totalsLive=true;
+    el('liveDot').className='live-dot on';
+    var hora=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    el('liveNote').textContent='Totais e resultados consultados ao vivo na API do CulturAZ, às '+hora+'.';
+    el('atualizado').textContent=', consultados às '+hora;
+  }).catch(function(){
+    if(timer)clearTimeout(timer);
+    el('liveDot').className='live-dot off';
+    el('liveNote').textContent='Não foi possível atualizar os totais agora; os números acima são de 19/12/2026.';
+  });
+}
+
+function card(r){
+  var terms=r.terms||{};
+  var areas=state.tab==='eventos'?(terms.linguagem||[]):(terms.area||[]);
+  var badges='';
+  var tipo=r.type&&r.type.name?r.type.name:'';
+  if(tipo)badges+='<span class="badge tipo">'+esc(tipo)+'</span>';
+  areas.slice(0,3).forEach(function(a){badges+='<span class="badge">'+esc(a)+'</span>';});
+  var desc=cleanText(r.shortDescription);
+  if(desc.length>520)desc=desc.slice(0,520).replace(/\s+\S*$/,'')+'…';
+  var meta='';
+  var endereco=cleanEndereco(r.endereco);
+  var bairro=cleanBairro(r.En_Bairro);
+  if(endereco)meta+='<p class="meta"><b>Onde:</b> '+esc(endereco)+'</p>';
+  else if(bairro)meta+='<p class="meta"><b>Bairro:</b> '+esc(bairro)+'</p>';
+  var ini=r.startsOn&&r.startsOn.date?r.startsOn.date:'';
+  var fim=r.endsOn&&r.endsOn.date?r.endsOn.date:'';
+  if(ini)meta+='<p class="meta"><b>Período:</b> '+fmtDate(ini)+(fim&&fim!==ini?' a '+fmtDate(fim):'')+'</p>';
+  var links='<a href="'+SITE+'/'+ENT[state.tab].slug+'/'+encodeURIComponent(r.id)+'" target="_blank" rel="noopener">Ver no CulturAZ ↗</a>';
+  if(r.instagram){
+    var h=String(r.instagram).trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/\/.*$/,'');
+    if(/^[A-Za-z0-9._]+$/.test(h))links+='<a href="https://www.instagram.com/'+esc(h)+'/" target="_blank" rel="noopener">Instagram</a>';
+  }
+  if(r.site){
+    var site=String(r.site).trim();
+    if(/^www\./i.test(site))site='https://'+site;
+    if(/^https?:\/\/[^\s"'<>]+$/i.test(site))links+='<a href="'+esc(site)+'" target="_blank" rel="noopener">Site</a>';
+  }
+  var cadastro=r.createTimestamp&&r.createTimestamp.date?r.createTimestamp.date:'';
+  var nome=cleanText(r.name)||'Cadastro sem nome';
+  return '<article class="card"><div class="badges">'+badges+'</div><h3>'+esc(nome)+'</h3>'+
+    (desc&&desc!=='.'?'<p class="desc">'+esc(desc)+'</p>':'')+meta+
+    '<div class="foot">'+links+(cadastro?'<span class="date">Cadastro em '+fmtDate(cadastro)+'</span>':'')+'</div></article>';
+}
+
+function smartConvert(q){
+  if(state.tab!=='agentes'&&state.tab!=='espacos')return false;
+  var n=norm(q);
+  if(!n||n==='capoeira')return false;
+  var bairro=BAIRROS.filter(function(b){return norm(b)===n;})[0];
+  if(bairro){state.bairro=bairro;state.q='';el('q').value='';return true;}
+  var areaName=ALIASES[n]||AREAS.filter(function(a){return norm(a)===n;})[0];
+  if(areaName){state.area=areaName;state.q='';el('q').value='';return true;}
+  return false;
+}
+
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false');});
+    t.setAttribute('aria-selected','true');
+    state.tab=t.dataset.tab;state.area='';state.tipo='';state.bairro='';state.ano='';
+    buildFilters();loadResults();
+  });
+});
+el('searchForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var q=el('q').value;
+  if(!smartConvert(q))state.q=q;
+  buildFilters();loadResults();
+  el('resTitle').scrollIntoView({behavior:'smooth',block:'start'});
+});
+var debounce;
+el('q').addEventListener('input',function(e){
+  clearTimeout(debounce);
+  var value=e.target.value;
+  debounce=setTimeout(function(){
+    if(value.trim()&&keyword(value).length<3){
+      el('resCount').textContent='Digite pelo menos 3 letras para buscar.';
+      return;
+    }
+    state.q=value;
+    buildFilters();loadResults();
+  },650);
+});
+[['fArea','area'],['fTipo','tipo'],['fBairro','bairro'],['fAno','ano'],['fOrdem','ordem']].forEach(function(pair){
+  el(pair[0]).addEventListener('change',function(e){
+    state[pair[1]]=e.target.value;
+    buildFilters();loadResults();
+  });
+});
+el('more').addEventListener('click',loadMore);
+el('retry').addEventListener('click',function(){loadResults(true);});
+buildFilters();
+loadStats();
+loadResults();
+</script>
+</body>
+</html>
