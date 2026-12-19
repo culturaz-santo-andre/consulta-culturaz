@@ -76,11 +76,6 @@ main{padding:22px 20px 50px}
 .skel{min-height:190px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(100deg,var(--surface) 40%,var(--chip) 50%,var(--surface) 60%);background-size:200% 100%;animation:skel 1.4s infinite}
 @keyframes skel{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}html{scroll-behavior:auto}}
-.note{margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
-.note h2{font:800 1.3rem Archivo,sans-serif;margin:0 0 8px}
-.note p{margin:0 0 10px;max-width:75ch}
-.note ul{margin:0;padding-left:20px}
-.note li{margin:5px 0}
 footer{padding:0 20px 40px;color:var(--muted);font-size:.92rem}
 .credits{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);line-height:1.75;text-align:center}
 .credits a{font-weight:700}
@@ -91,7 +86,7 @@ footer{padding:0 20px 40px;color:var(--muted);font-size:.92rem}
 <header class="hero"><div class="wrap">
 <span class="eyebrow">Consulta pública ao CulturAZ</span>
 <h1>Quem faz cultura em Santo André?</h1>
-<p>Consulte os cadastros do CulturAZ sem abrir planilha: digite um nome ou use os filtros abaixo. Agentes, espaços, eventos e projetos culturais da cidade, num só lugar — na base completa, consultada ao vivo.</p>
+<p>Consulte os cadastros do CulturAZ : digite um nome ou use os filtros abaixo. Agentes, espaços, eventos e projetos culturais da cidade, num só lugar.</p>
 <form class="searchbox" id="searchForm">
 <label for="q">Buscar por nome, área, bairro ou palavra-chave</label>
 <input id="q" type="search" placeholder="Ex.: capoeira, teatro, Santa Terezinha…" autocomplete="off">
@@ -142,16 +137,6 @@ footer{padding:0 20px 40px;color:var(--muted);font-size:.92rem}
 <button class="more" id="more" hidden>Mostrar mais resultados</button>
 <noscript><div class="empty"><h3>Esta consulta precisa de JavaScript</h3><p>Ative o JavaScript do navegador ou consulte direto no <a href="https://culturaz.santoandre.sp.gov.br">site do CulturAZ</a>.</p></div></noscript>
 
-<section class="note">
-<h2>Como funciona — e quanto custa manter no ar</h2>
-<p>Esta página consulta <strong>ao vivo a API pública do CulturAZ</strong>, a mesma base do Mapa Cultural de Santo André. Não é uma cópia: cada busca vai direto à fonte, então cadastro novo aparece aqui sem ninguém precisar atualizar nada — e é a <strong>base completa</strong>, todos os agentes, espaços, eventos e projetos.</p>
-<ul>
-<li><strong>Custo de hospedagem: zero.</strong> É um site simples, sem servidor e sem mensalidade — fica no GitHub Pages, gratuito, na organização <strong>culturaz-santo-andre</strong>, sem expor nome de pessoa no endereço.</li>
-<li><strong>Atualização automática:</strong> como os dados vêm da API a cada consulta, o site nunca fica desatualizado e ninguém precisa mexer em planilha para consultar.</li>
-<li><strong>Bairro e endereço</strong> aparecem quando estão públicos no cadastro. O filtro de bairro encontra quem informou o bairro no CulturAZ.</li>
-<li><strong>Para quem consulta:</strong> só busca e filtros, no celular ou no computador. Cada resultado leva ao perfil completo no CulturAZ.</li>
-</ul>
-</section>
 </main>
 <footer><div class="wrap">Fonte: <a href="https://culturaz.santoandre.sp.gov.br" target="_blank" rel="noopener">CulturAZ — Mapa Cultural de Santo André</a> (culturaz.santoandre.sp.gov.br), dados públicos consultados ao vivo<span id="atualizado"></span>. Endereço e bairro como informados no cadastro, quando públicos.
 <div class="credits">2026<br>
